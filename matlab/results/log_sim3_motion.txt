@@ -1,0 +1,29 @@
+Operating point: 3.17 mA, 2.60 V, 8.3 mW, peak 262 C in the model, bar stiffness 1.27 uN/um per actuator, stress 306 MPa
+At 3.5 mA the unloaded bar would move 13.0 um
+Forward 4 steps: 8.00 deg; after 4 reverse steps: 0.00 deg; clashes 0
+
+STROKE WINDOW, 12 steps at 150 steps/s (correct: 24 deg)
+  stroke  5.0 um: forward  24.00 deg, clashes 12 | reverse -24.00 deg, clashes 12
+  stroke  6.0 um: forward  24.00 deg, clashes 12 | reverse -24.00 deg, clashes  0
+  stroke  6.5 um: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  stroke  7.0 um: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  stroke  8.0 um: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  stroke  9.0 um: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  stroke 10.0 um: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  stroke 10.5 um: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  stroke 11.0 um: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes 12
+  stroke 12.0 um: forward  24.00 deg, clashes 12 | reverse -48.00 deg, clashes 12
+  stroke 12.6 um: forward  24.00 deg, clashes 12 | reverse -48.00 deg, clashes 12
+
+STEP RATE, stroke 10 um
+  100 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  150 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  200 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  250 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  300 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  350 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  400 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  500 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+  600 steps/s: forward  24.00 deg, clashes  0 | reverse -24.00 deg, clashes  0
+
+Mean power while stepping 52 mW, energy per step 0.35 mJ, peak 107 mW, holding 0 mW

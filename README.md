@@ -2,9 +2,9 @@
 
 [![3D model of the device: a mirror stands on a toothed wheel and reflects a light beam](media/hero.jpg)](https://salmonquoc.github.io/mems-rotary-mirror/)
 
-This is the design of a small electrically driven mirror for the MUMPs process, a standard way to build moving parts out of thin silicon films. The mirror measures 120 × 220 µm. It is made flat on the chip, raised once to 90°, and then turned by 180° in steps of 2° by 14 thermal actuators.
+This repository holds the complete design of a small electrically driven mirror for the MUMPs process, a standard way to build moving parts out of thin silicon films. The mirror measures 120 × 220 µm. It is made flat on the chip, raised once to 90°, and then turned by 180° in steps of 2° by 14 thermal actuators.
 
-**[Open the 3D model](https://salmonquoc.github.io/mems-rotary-mirror/)** · **[Ask for the design files](#design-files-on-request)**
+**[Open the 3D model](https://salmonquoc.github.io/mems-rotary-mirror/)** · **[Read the report (4 pages)](docs/report.pdf)** · **[See the layout](layout/)**
 
 The device is designed, calculated and simulated. **It has not been fabricated.**
 
@@ -41,15 +41,15 @@ The drive needs 52 mW on average while the wheel turns and no power at rest.
 
 <p align="center"><img src="media/layers.jpg" width="620" alt="The layers of the chip, pulled apart"></p>
 
-The report, the calculations and the process flow explain every part. They are [available on request](#design-files-on-request).
+The full explanation is in [docs/design_choices.pdf](docs/design_choices.pdf) and [docs/process_flow.pdf](docs/process_flow.pdf).
 
 ## How it was checked
 
-- **Layout:** L-Edit finds 0 errors in 27 rules. A script also checks that only the wheel, the mirror and the braces come free, that the wheel turns without touching anything, and that the pawls fit in all 90 positions.
-- **Actuator:** a finite-element model and a beam model in MATLAB agree: 4.35 and 4.41 µm of movement at 3.5 mA.
+- **Layout:** L-Edit finds 0 errors in 27 rules. A script also checks that only the wheel, the mirror and the braces come free, that the wheel turns without touching anything, and that the pawls fit in all 90 positions ([report](layout/check_report.txt)).
+- **Actuator:** a finite-element model and a beam model in MATLAB agree: 4.35 and 4.41 µm of movement at 3.5 mA ([matlab/](matlab/)).
 - **Motion:** a simulation of four steps forward and four steps back returns to 0° without a lost step.
 - **Angle:** one million mirrors with random play in the hinges and braces.
-- **Numbers:** a script calculates the main numbers of the documents again.
+- **Numbers:** `scripts/check_numbers.py` calculates the main numbers of the documents again.
 
 ## What is still open
 
@@ -58,19 +58,28 @@ The report, the calculations and the process flow explain every part. They are [
 - **The teeth are etched through two layers at once.** The design handbook describes this, but the foundry does not guarantee it.
 - **Not calculated:** sticking after the release, and the reflectivity and flatness of the mirror. The light beam and the bright mirror in the pictures are only illustration.
 
-## Design files on request
+## Folders
 
-This repository holds the 3D model as one file ([`index.html`](index.html), it also works offline) and the pictures on this page. The design files are in a private repository, and I decide about access person by person.
-
-**[Send a request](https://github.com/SalmonQuoc/mems-rotary-mirror/issues/new?template=access-request.yml)** and write who you are and what you want to use the files for. You need a GitHub account.
-
-| Files | Content |
+| Path | Content |
 |---|---|
-| Documents | Report (4 pages), calculations with all equations, design choices, process flow, material properties, list of all sources |
-| Layout | GDSII and L-Edit file with eight masks, and the results of the rule checks |
-| Simulation | MATLAB models of temperature, bending, motion and angle, with the results |
-| Scripts | Python code that makes the layout, the checks, the 3D model and the figures |
-| Figures | 25 figures, drawn from the layout and the calculations |
+| [`index.html`](index.html) | The 3D model, one file that also works offline |
+| [`docs/`](docs/) | [Report](docs/report.pdf), [calculations with all equations](docs/calculations.pdf), [design choices](docs/design_choices.pdf), [process flow](docs/process_flow.pdf), [material properties](docs/material_properties.pdf), [sources](docs/references.md) |
+| [`layout/`](layout/) | Layout as GDSII and L-Edit file, with the results of the rule checks |
+| [`matlab/`](matlab/) | Simulation of temperature, bending, motion and angle, with the results |
+| [`scripts/`](scripts/) | Python scripts for the layout, the checks, the 3D model and the figures |
+| [`figures/`](figures/) | 25 figures, drawn from the layout and the calculations |
+| [`media/`](media/) | Pictures on this page |
+
+## Rebuild everything
+
+The layout, the checks, the 3D model and the figures come from the scripts. You need Python 3.12 or newer.
+
+```
+pip install -r requirements.txt
+python rebuild.py
+```
+
+This takes one to two minutes. The design values are in `scripts/design_numbers.py`. The MATLAB results and the L-Edit file are stored in the repository, because they need these two programs.
 
 ## Sources
 
@@ -79,7 +88,7 @@ The drive follows the thermal stepper motor of Comtois and Bright [1]. The hinge
 1. J. H. Comtois and V. M. Bright, "Surface micromachined polysilicon thermal actuator arrays and applications," in *Proc. Solid-State Sensor and Actuator Workshop*, Hilton Head, SC, 1996, pp. 174–177.
 2. K. S. J. Pister, M. W. Judy, S. R. Burgett, and R. S. Fearing, "Microfabricated hinges," *Sens. Actuators A*, vol. 33, no. 3, pp. 249–256, 1992.
 
-The 3D page uses [three.js](https://threejs.org/) (MIT licence).
+All sources with their tags: [docs/references.md](docs/references.md). The 3D page uses [three.js](https://threejs.org/) (MIT licence).
 
 ## Author
 
@@ -89,10 +98,10 @@ This was the final project of ESS5850 Micro System Design (Prof. Fan-Gang Tseng)
 
 **AI use.** The calculations, the documents, the scripts and the 3D page were made with AI help (Claude, by Anthropic). I chose the concept and steered the design. The AI wrote most of the code.
 
-**Found an error?** Please [open an issue](https://github.com/SalmonQuoc/mems-rotary-mirror/issues) and name the source you compared with.
+**Found an error?** Please open an issue and name the file and the source you compared with.
 
 **How to cite.** H. Q. A. Nguyen, "A mirror that stands up on a chip and turns 180°: design of a stepping rotary mirror in MUMPs," National Tsing Hua University, Dec. 2026. [Online]. Available: https://github.com/SalmonQuoc/mems-rotary-mirror
 
 ## Licence
 
-The files in this repository are under the [BSD 3-Clause licence](LICENSE). The design files on request are not: please ask before you copy, change or share them.
+[BSD 3-Clause](LICENSE).

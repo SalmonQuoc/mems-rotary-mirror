@@ -1,0 +1,59 @@
+Scale factor 3.63; frame model without scaling 4.41 um
+
+1. LENGTH (cold arm 5/6 of the length, same peak temperature)
+   L   I[mA]  V[V]  P[mW]  stroke[um]  force at 8 um in array[uN]  stress[MPa]  push/buckling  bow of cold arm x
+ 160   3.79   2.17    8.2     6.5         -8.41                      364          0.55          0.44
+ 180   3.68   2.37    8.7     8.4         -1.76                      375          0.72          0.56
+ 200   3.60   2.58    9.3    10.7          2.28                      384          0.91          0.69
+ 220   3.54   2.79    9.9    13.2          4.79                      392          1.12          0.84
+ 240   3.50   3.01   10.5    16.0          6.37                      400          1.36          1.00
+ 260   3.47   3.24   11.2    19.1          7.38                      407          1.62          1.17
+ 280   3.44   3.47   11.9    22.5          8.00                      413          1.91          1.36
+ 300   3.42   3.70   12.7    26.2          8.38                      418          2.22          1.56
+ 320   3.40   3.94   13.4    30.1          8.59                      424          2.56          1.78
+ 340   3.39   4.18   14.2    34.4          8.68                      429          2.92          2.01
+ 360   3.38   4.42   14.9    39.0          8.69                      433          3.31          2.25
+
+2. FLEXURE LENGTH at L = 240 um, 3.5 mA
+  flexure 20 um: stroke 14.5 um, force at 8 um 6.00 uN, stress 633 MPa, flexure 36 C
+  flexure 30 um: stroke 15.7 um, force at 8 um 6.44 uN, stress 489 MPa, flexure 47 C
+  flexure 40 um: stroke 16.0 um, force at 8 um 6.37 uN, stress 400 MPa, flexure 60 C
+  flexure 50 um: stroke 15.9 um, force at 8 um 6.08 uN, stress 340 MPa, flexure 73 C
+  flexure 60 um: stroke 15.6 um, force at 8 um 5.59 uN, stress 295 MPa, flexure 87 C
+  flexure 80 um: stroke 14.2 um, force at 8 um 4.09 uN, stress 228 MPa, flexure 116 C
+
+3. TRENCH under the hot arm, same peak temperature
+ depth[um]  I[mA]  P[mW]  stroke[um]  hot-arm time constant[ms]
+    0       3.50    10.5    16.0        0.07
+    2       3.08     8.1    16.1        0.09
+    5       2.89     7.1    16.1        0.10
+   10       2.77     6.5    16.1        0.10
+   20       2.70     6.2    16.1        0.11
+   40       2.65     6.0    16.1        0.11
+
+4. NUMBER OF ACTUATORS: net force at mu = 2.8
+  N= 3:   1.3 uN, current 10 mA, area of the row 0.0312 mm2
+  N= 4:   2.6 uN, current 14 mA, area of the row 0.0416 mm2
+  N= 5:   3.9 uN, current 18 mA, area of the row 0.0520 mm2
+  N= 6:   5.2 uN, current 21 mA, area of the row 0.0624 mm2
+  N= 8:   7.8 uN, current 28 mA, area of the row 0.0832 mm2
+  N=10:  10.4 uN, current 35 mA, area of the row 0.1040 mm2
+  N=12:  13.0 uN, current 42 mA, area of the row 0.1248 mm2
+  N=15:  17.0 uN, current 52 mA, area of the row 0.1560 mm2
+  N=20:  23.5 uN, current 70 mA, area of the row 0.2080 mm2
+
+5. TOOTH PITCH, 180 teeth
+  best pitch 7.5 um, smaller margin 1.25
+
+6. EFFECT OF +10 % IN ONE INPUT (change in %: free stroke, bar stiffness, peak temperature rise, power)
+  I     +31.5   +0.0  +31.4  +28.3
+  rho   +14.4   +0.0  +14.3  +13.0
+  wh    -24.8  +17.3  -16.3  -11.2
+  g      -2.0   +3.9   +0.0   +0.0
+  L     +27.4  -22.7   +3.2  +10.9
+  wc     +2.2   +2.0   -0.1   -0.9
+  h     -16.7  +10.0  -15.9  -12.0
+  tv     +5.2   +0.0   +6.1   +1.1
+  kp     -2.8   +0.0   -1.8   -0.5
+  al    +10.0   +0.0   +0.0   +0.0
+  E      -0.0  +10.0   +0.0   +0.0

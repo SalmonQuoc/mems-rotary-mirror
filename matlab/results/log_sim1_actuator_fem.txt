@@ -1,0 +1,6 @@
+Test   : free bar grows 0.0542 um, exact 0.0540 um
+FEM    : mean rise hot arm 243 K, cold arm 38 K, flexure 43 K
+1D     : mean rise hot arm 239 K, cold arm 38 K, flexure 40 K
+FEM    : Tmax 336 C, tip 4.35 um, von Mises max 106 MPa (3 um from the anchors)
+Frame  : Tmax 335 C, tip 4.41 um, stress max 110 MPa, V 3.01 V, P 10.5 mW
+Stress scaled to the measured 16 um stroke: 388 MPa, strength/stress = 4.0

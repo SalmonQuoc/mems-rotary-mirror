@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<title>Rotary MEMS mirror: interactive 3D model</title>
+<meta name="description" content="Interactive 3D model of a MEMS rotary mirror: a polysilicon mirror stands up on a chip and turns by 180 degrees in steps of 2 degrees, driven by thermal actuators. Drawn to scale from the layout file.">
+<meta name="author" content="Huu Quoc Anh Nguyen">
+<meta property="og:type" content="website"><meta property="og:url" content="https://salmonquoc.github.io/mems-rotary-mirror/">
+<meta property="og:title" content="A mirror that stands up on a chip and turns 180°">
+<meta property="og:description" content="Interactive 3D model of a MEMS rotary mirror, drawn to scale from the layout file. Raise the mirror, play the steps, see the current and the heat.">
+<meta property="og:image" content="https://salmonquoc.github.io/mems-rotary-mirror/media/social_preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f161e">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f161e);--ink:light-dark(#16191c,#eef2f6);--line:light-dark(#c4c9cd,#33414f);--panel:light-dark(#ffffff,#17212c);--acc:light-dark(#b3261e,#ff5c93)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{padding:10px 16px 6px;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
+h1{font-size:22px;line-height:1.15;margin:0;font-weight:650;letter-spacing:-.01em}header p{margin:0;font-size:14px;opacity:.85}header a{color:var(--acc);text-decoration:none}header a:hover{text-decoration:underline}#by{margin-left:auto}
+#stage{background:radial-gradient(120% 90% at 62% 18%,light-dark(#ffffff,#263544),var(--bg) 70%);position:relative;flex:1;min-height:180px;overflow:hidden;touch-action:none;cursor:grab}
+canvas{display:block;width:100%;height:100%}
+.lab{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;background:var(--panel);border:1px solid var(--line);padding:2px 6px;border-radius:3px;pointer-events:none;white-space:nowrap}
+#read{position:absolute;left:12px;bottom:10px;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;pointer-events:none}
+#read b{color:var(--acc)}
+#key{position:absolute;right:12px;top:8px;font-size:14px;display:grid;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;pointer-events:none}
+#key i{display:inline-block;width:14px;height:11px;margin-right:7px;border:1px solid #555}
+form{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:9px 16px 11px;border-top:1px solid var(--line)}
+button{flex:none;font:inherit;font-size:14px;min-height:36px;padding:0 12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px}input[type=range]{width:120px;accent-color:var(--acc)}
+.g{display:flex;flex-wrap:wrap;gap:6px}
+#sig{position:absolute;left:12px;top:8px;width:312px;font-size:13px;line-height:1.3;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 9px;pointer-events:none;display:none}
+#sig table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums lining-nums}#sig th{font-weight:400;text-align:right;padding:0 0 2px}#sig th:first-child,#sig td:first-child{text-align:left}#sig td{text-align:right;padding:1px 0}
+#sig i{display:inline-block;width:10px;height:10px;margin-right:5px}#sig svg{display:block;width:100%;margin-top:5px}#sig svg text{fill:var(--ink);font-size:11px}
+.lab.volt{font-weight:600;border-color:var(--ink)}#bar{width:176px;height:12px;border:1px solid var(--line)}#tick{display:flex;justify-content:space-between;font-variant-numeric:lining-nums}
+@media(max-width:820px){#sig{width:236px;font-size:12px}#sig svg{display:none}}
+@media(max-width:600px){#key{font-size:13px;padding:4px 7px}.lab{font-size:13px}h1{font-size:21px}header p{font-size:14px}input[type=range]{width:110px}button{padding:0 10px}form{gap:4px 10px;padding:6px 10px 8px;max-height:46vh;overflow:auto}}
+#more{display:none}@media(max-width:600px){#by{margin-left:0}header{padding:8px 12px 5px}#hint,form:not(.all) .adv{display:none}#more{display:block}.g{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.g button{white-space:nowrap}form:not(.all) #key{display:none}}
+@media(pointer:coarse){button,label{min-height:42px}}
+</style></head><body>
+<header><h1>A mirror that stands up on a chip</h1><p>3D model of a MEMS design, drawn to scale from the layout file.<span id="hint"> Drag to turn, scroll or pinch to zoom, right-drag to move.</span></p><p id="by">Huu Quoc Anh Nguyen · <a href="https://github.com/SalmonQuoc/mems-rotary-mirror" target="_blank" rel="noopener">How it works, on GitHub</a></p></header>
+<div id="stage"><div id="key"></div><div id="read"></div><div id="sig"></div></div>
+<form onsubmit="return false">
+<div class="g"><button type="button" id="play">Play steps</button><button type="button" id="demo">4 forward, 4 back</button><button type="button" id="sweep">Sweep 180° and back</button></div>
+<div class="g adv" role="group" aria-label="Direction of the steps"><button type="button" id="fwd">Forward</button><button type="button" id="rev">Backward</button></div>
+<label for="ang" class="adv">Angle <input type="range" id="ang" min="-90" max="90" step="2" value="0"></label>
+<label for="up">Raise mirror <input type="range" id="up" min="0" max="100" value="100"></label>
+<label for="tm" class="adv">Time in the step <input type="range" id="tm" min="0" max="999" value="0"></label>
+<div class="g adv" id="views"></div>
+<label for="cur"><input type="checkbox" id="cur"> Current</label>
+<label for="hot"><input type="checkbox" id="hot"> Heat</label>
+<button type="button" id="more" aria-expanded="false">More</button>
+<label for="lb" class="adv"><input type="checkbox" id="lb" checked> Labels</label>
+</form>
+<!--THREE-->
+<script>
+{
+const DATA=/*DATA*/null, SIM=/*SIM*/null, $=i=>document.getElementById(i), stage=$('stage'), PI=Math.PI, YH=66, XB=100, ZH=2.25, SH=6.5;
+const COL={poly0:0xe58a2e,poly1:0x3fb3a2,poly2:0x4a78d8,metal:0xf5bd2f,mirror:0xd3dbe2,nitride:0x25323f};
+const KEY=[['poly2','Poly2, 1.5 µm'],['poly1','Poly1, 2.0 µm'],['mirror','Mirror (Poly1)'],['poly0','Poly0, 0.5 µm'],['metal','Metal on pads'],['nitride','Nitride on silicon']].map(([c,t])=>`<span><i style="background:#${COL[c].toString(16).padStart(6,'0')}"></i>${t}</span>`).join('');
+// colour scale of the arm temperature: turbo, 0 to 300 °C, as in the MATLAB and report figures
+const turbo=x=>{x=Math.min(1,Math.max(0,x));const p=c=>Math.min(1,Math.max(0,c[0]+x*(c[1]+x*(c[2]+x*(c[3]+x*(c[4]+x*c[5]))))));return[p([.13572138,4.6153926,-42.66032258,132.13108234,-152.94239396,59.28637943]),p([.09140261,2.19418839,4.84296658,-14.18503333,4.27729857,2.82956604]),p([.1066733,12.64194608,-60.58204836,110.36276771,-89.90310912,27.34824973])]};
+const TMAX=300, LUT=new Float32Array(903); for(let i=0;i<=300;i++){const c=new THREE.Color().setRGB(...turbo(i/300),THREE.SRGBColorSpace);LUT.set([c.r,c.g,c.b],3*i)}
+const HEATKEY=`<span>Arm temperature [°C]</span><div id="bar" style="background:linear-gradient(90deg,${[...Array(16)].map((_,i)=>`rgb(${turbo(i/15).map(v=>Math.round(v*255))})`)})"></div><div id="tick"><span>0</span><span>100</span><span>200</span><span>300</span></div><span><i style="background:#9aa3ab"></i>Not calculated</span>`;
+$('key').innerHTML=KEY; const ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); stage.prepend(ren.domElement); ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,5,8000); cam.up.set(0,0,1);
+scene.add(new THREE.HemisphereLight(0xffffff,0x5a6672,1.15));
+const sun=new THREE.DirectionalLight(0xfff6ea,2.7); sun.position.set(-700,-620,980); sun.target.position.set(-80,-160,0); scene.add(sun,sun.target);
+const rim=new THREE.DirectionalLight(0x9ec4ff,.9); rim.position.set(900,700,500); scene.add(rim);
+ren.shadowMap.enabled=true; ren.shadowMap.type=THREE.PCFSoftShadowMap; sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0004; sun.shadow.normalBias=.5; sun.shadow.radius=3;
+Object.assign(sun.shadow.camera,{left:-860,right:860,top:860,bottom:-860,near:100,far:3200});
+// surroundings that metal and mirror reflect: a dark room with two bright panels
+const room=new THREE.Scene(); room.background=new THREE.Color(0x18222d);
+for(const [x,y,z,w,h,k] of [[-9,-7,8,9,6,7],[9,5,7,6,5,4],[0,0,11,8,8,1.6]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m)}
+const pm=new THREE.PMREMGenerator(ren), ENV=pm.fromScene(room,.05).texture;
+const mats={}; for(const k in COL) mats[k]=new THREE.MeshStandardMaterial({color:COL[k],roughness:k=='mirror'?.25:k=='metal'?.38:k=='nitride'?.5:.55,metalness:k=='metal'?.75:k=='mirror'?.6:0,envMap:ENV,envMapIntensity:k=='metal'||k=='mirror'?1:.35,side:THREE.DoubleSide});
+const GREY={poly0:0x6d7780,poly1:0x9aa3ab,poly2:0x7f8992,metal:0x59636c,mirror:0xaab3ba,nitride:0x1c2731}, hotMat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}), arms=[];
+const chip=new THREE.Mesh(new THREE.BoxGeometry(1300,1360,30),mats.nitride); chip.position.set(-80,-160,-15); chip.receiveShadow=true; scene.add(chip);
+// bodies: the wheel carries the mirror and the braces; each hinged plate turns about its own hinge line
+const wheel=new THREE.Group(), pivot={}; scene.add(wheel);
+for(const [n,x,y] of [['mirror',0,YH],['braceR',XB,0],['braceL',-XB,0]]){const g=new THREE.Group();g.position.set(x,y,ZH);wheel.add(g);pivot[n]=g}
+const bend=[], edge=new THREE.LineBasicMaterial({color:0x0b1016,transparent:true,opacity:.35}); let plate=null;
+function outline(o){const v=[],q=pivot[o.b]?pivot[o.b].position:{x:0,y:0};       // outlines of the drawn shapes, without triangle edges
+  for(const s of o.p)for(const r of s){const n=r.length;
+    for(let i=0;i<n;i+=2){const j=(i+2)%n,h=(i+n-2)%n,X=r[i]/4-q.x,Y=r[i+1]/4-q.y,U=r[j]/4-q.x,T=r[j+1]/4-q.y,ax=r[i]-r[h],ay=r[i+1]-r[h+1],bx=r[j]-r[i],by=r[j+1]-r[i+1];
+      for(const z of o.z)v.push(X,Y,z,U,T,z);
+      if((ax*bx+ay*by)<.86*Math.hypot(ax,ay)*Math.hypot(bx,by))v.push(X,Y,o.z[0],X,Y,o.z[1])}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));return new THREE.LineSegments(g,edge)}
+// position of a point in its actuator: v across the arms, u from the tip (0) to the anchors (240 µm)
+const AC=SIM.act.map(([g,x,y,o])=>({g,at:(v,u)=>o==0?[x+v,y+u]:o==1?[x+v,y-u]:[x+u,y-v],to:(X,Y)=>o==0?[X-x,Y-y]:o==1?[X-x,y-Y]:[y-Y,X-x]}));
+function heatMap(m,g){const r=g.attributes.position.array,n=r.length/3,s=new Float32Array(n),k=[];     // s: path length from the hot anchor, 0 to 482 µm
+  for(let i=0;i<n;i++){let a=-1;for(let j=0;j<AC.length;j++){const [v,u]=AC[j].to(r[3*i],r[3*i+1]);if(v>-.6&&v<21.1&&u>-.6&&u<241.1){a=j;s[i]=v<=2.7?240-u:v<4.3?240+v-2.5:242+u;break}}k.push(a<0?'':AC[a].g)}
+  const c=new THREE.BufferAttribute(new Float32Array(3*n),3);g.setAttribute('color',c);return{m,s,k,c,own:m.material}}
+for(const o of DATA){
+  const shapes=o.p.map(rs=>{const v=r=>{const a=[];for(let i=0;i<r.length;i+=2)a.push(new THREE.Vector2(r[i]/4,r[i+1]/4));return a};const s=new THREE.Shape(v(rs[0]));s.holes=rs.slice(1).map(r=>new THREE.Path(v(r)));return s});
+  const g=new THREE.ExtrudeGeometry(shapes,{depth:o.z[1]-o.z[0],bevelEnabled:false}); g.translate(0,0,o.z[0]);
+  const m=new THREE.Mesh(g,mats[o.c]); m.castShadow=m.receiveShadow=true;
+  if(pivot[o.b]){const p=pivot[o.b].position;g.translate(-p.x,-p.y,0);pivot[o.b].add(m);m.add(outline(o));if(o.c=='mirror'){plate=new THREE.ShapeGeometry(shapes);plate.translate(-p.x,-p.y,0);plate.z=o.z[1]}}
+  else if(o.b=='wheel'){wheel.add(m);m.add(outline(o))}
+  else{scene.add(m); if(o.b!='fixed'){bend.push({b:o.b,a:g.attributes.position,r:g.attributes.position.array.slice(),g});m.frustumCulled=false;if(o.h)arms.push(heatMap(m,g))} else if(o.c!='poly0')m.add(outline(o))}
+}
+// ---- the mirror reflects: the scene is drawn a second time from the mirrored camera (method of the Reflector example of three.js, MIT licence)
+const RT=new THREE.WebGLRenderTarget(1024,1024,{samples:4,type:THREE.HalfFloatType}), vc=new THREE.PerspectiveCamera(), TM=new THREE.Matrix4();
+const glass=new THREE.Mesh(plate,new THREE.ShaderMaterial({uniforms:{t:{value:RT.texture},m:{value:TM}},
+  vertexShader:'uniform mat4 m;varying vec4 u;void main(){u=m*vec4(position,1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D t;varying vec4 u;void main(){gl_FragColor=vec4(texture2DProj(t,u).rgb*.86+vec3(.035,.04,.045),1.);\n#include <colorspace_fragment>\n}'}));
+glass.position.z=plate.z+.08; pivot.mirror.add(glass);
+function reflect(){const V=THREE.Vector3,p=new V().setFromMatrixPosition(glass.matrixWorld),q=new V().setFromMatrixPosition(cam.matrixWorld),R=new THREE.Matrix4().extractRotation(glass.matrixWorld),n=new V(0,0,1).applyMatrix4(R),v=p.clone().sub(q);
+  if(v.dot(n)>0)return; v.reflect(n).negate().add(p); R.extractRotation(cam.matrixWorld);
+  const g=p.clone().sub(new V(0,0,-1).applyMatrix4(R).add(q)).reflect(n).negate().add(p);
+  vc.position.copy(v);vc.up.set(0,1,0).applyMatrix4(R).reflect(n);vc.lookAt(g);vc.near=cam.near;vc.far=cam.far;vc.updateMatrixWorld();vc.projectionMatrix.copy(cam.projectionMatrix);
+  TM.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse).multiply(glass.matrixWorld);
+  const pl=new THREE.Plane().setFromNormalAndCoplanarPoint(n,p).applyMatrix4(vc.matrixWorldInverse),k=new THREE.Vector4(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant),e=vc.projectionMatrix.elements;   // clip everything behind the mirror
+  k.multiplyScalar(2/k.dot(new THREE.Vector4((Math.sign(k.x)+e[8])/e[0],(Math.sign(k.y)+e[9])/e[5],-1,(1+e[10])/e[14]))); e[2]=k.x;e[6]=k.y;e[10]=k.z+1;e[14]=k.w;
+  glass.visible=false;ren.setRenderTarget(RT);ren.setClearColor(0x16202a,1);ren.clear();ren.render(scene,vc);ren.setRenderTarget(null);ren.setClearColor(0,0);glass.visible=true}
+// ---- motion of the bending parts: d = drive push (x), p = drive pawl towards the wheel (y), b = brake pawl towards the wheel (y)
+const cl=t=>Math.min(1,Math.max(0,t)), arm=t=>{t=cl(t);return t*t*(3-t)/2};       // arm: tip deflection of a beam, 0 at the anchor
+let D=[0,0,0]; const mv=[0,0];
+function shift(body,x,y){const [d,p,b]=D;let dx=0,dy=0;
+      if(body=='brake') dy=b*arm((272-x)/240);
+      else if(x<-282){const t=Math.abs(y+256)-17; dx=d*arm(1-t/240)}                 // drive actuators and bar
+      else if(y>-262){dx=d; dy=p*(x<-32?arm((x+282)/250):1)}                         // drive tether and pawl
+      else if(x<-15&&y>-501){dx=d*arm((y+501)/240); dy=p}                            // pusher tether
+      else dy=p*arm((234-x)/240);                                                    // pusher actuators and bar
+      mv[0]=x+dx;mv[1]=y+dy;return mv}
+function shape(d,p,b){D=[d,p,b];
+  for(const q of bend){const r=q.r,a=q.a.array;
+    for(let i=0;i<r.length;i+=3){shift(q.b,r[i],r[i+1]);a[i]=mv[0];a[i+1]=mv[1]}
+    q.a.needsUpdate=true}
+}
+// ---- current and heat. Groups: D 10 drive, P 3 pusher, B 1 brake; at = first phase with current (1 forward, -1 backward), len = number of phases
+const MS=1000/150, GR={D:{n:10,at:{1:2,'-1':1},len:3,name:'Drive',col:'#d7301f'},P:{n:3,at:{1:4,'-1':0},len:2,name:'Pusher',col:'#e58a2e'},B:{n:1,at:{1:1,'-1':3},len:2,name:'Brake',col:'#8c6bb1'}};
+const lerp=(a,x)=>{const i=Math.min(a.length-2,Math.floor(x));return a[i]+(a[i+1]-a[i])*(x-i)};
+for(const k in GR){const g=GR[k],t=SIM.tab[g.len];g.t=t;g.mean=t.T[0].map((_,j)=>t.T.reduce((s,r)=>s+r[j],0)/t.T.length)}
+function now(k){const g=GR[k];if(mode=='sweep')return{on:0,V:0,M:Math.max(...g.mean),row:g.mean};          // too fast to follow: mean over one step
+  const f=frac*6, cold={on:0,V:0,M:20,row:null}; if(!frac)return cold;
+  if(!dir&&(k!='P'||!tail)||dir>0&&k=='P'&&f<4&&!tail)return cold;                       // pause, or first step after a rest
+  if(dir<0&&k=='P'&&tail&&f<1)return{on:1,V:g.t.V[39],M:g.t.M[39],row:g.t.T[39]};         // the pusher stays on from the forward step before
+  const x=((f-g.at[dir||1]+6)%6)*20,on=x<g.len*20,i=Math.min(119,Math.floor(x)),w=x-i,a=g.t.T[i],b=g.t.T[i+1];
+  return{on,V:on?(i+1>=g.len*20?g.t.V[i]:lerp(g.t.V,x)):0,M:lerp(g.t.M,x),row:a.map((v,j)=>v+(b[j]-v)*w)}}
+function paintHeat(st){for(const q of arms){const c=q.c.array;for(let i=0;i<q.s.length;i++){const r=q.k[i]&&st[q.k[i]].row,T=r?lerp(r,q.s[i]/482*48):20,j=3*Math.round(Math.min(TMAX,T));c[3*i]=LUT[j];c[3*i+1]=LUT[j+1];c[3*i+2]=LUT[j+2]}q.c.needsUpdate=true}}
+function heatOn(h){for(const k in COL)mats[k].color.set(h?GREY[k]:COL[k]);for(const q of arms)q.m.material=h?hotMat:q.own;$('key').innerHTML=h?HEATKEY:KEY}
+// path of the current through each actuator, from the + pad to the − pad: [v, u, z, under the + bar?]
+const PL={D:[-80,40],P:[200,40],B:[-80,4.5]}, paths=[]; {const cnt={D:0,P:0,B:0};
+AC.forEach(a=>{const i=(cnt[a.g]++)%5*40,[p,m]=PL[a.g],o=a.g=='D'?0:0,q=a.g=='D'||a.g=='P'?i:0,b=AC.find(z=>z.g==a.g&&(a.g!='D'||(z.at(0,1)[1]>z.at(0,0)[1])==(a.at(0,1)[1]>a.at(0,0)[1])));
+  const P=[[p,284,7],[q-5,284,7],[q-5,254,5],[q+1.25,246,5],[q+1.25,2,5],[q+12.5,2,5],[q+12.5,197,5],[q+5.75,204,5],[q+5.75,246,5],[q+13.5,254,5],[q+13.5,268,5],[q+13.5,304,7,1],[q+13.5,322,7],[m,322,7],[m,402,7]].map(([v,u,z,h])=>[...b.at(v,u),z,h||0,u<240.1]);
+  let l=0;const seg=[];for(let j=1;j<P.length;j++){const n=Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]);if(n>.1)seg.push({a:P[j-1],b:P[j],l,n,h:P[j][3],mv:P[j][4]||P[j-1][4]});l+=n}
+  paths.push({g:a.g,body:a.g=='B'?'brake':'drive',seg,l})})}
+const NA=1000, tri=k=>{const s=new THREE.Shape([[1,0],[-.7,.75],[-.3,0],[-.7,-.75]].map(([x,y])=>new THREE.Vector2(x*k+(k>1?-.02:0),y*k)));return new THREE.ShapeGeometry(s)};
+const AR=[0,1].map(h=>[[1.5,0x101214,1],[1,0xffffff,2]].map(([k,c,o])=>{const m=new THREE.InstancedMesh(tri(k),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide,depthTest:!h,depthWrite:false,transparent:true,opacity:h?.55:1}),NA);m.renderOrder=10+o+h*2;m.frustumCulled=false;m.count=0;scene.add(m);return m}));
+let flow=0; const M4=new THREE.Matrix4();
+function arrows(st){const n=[0,0],s=Math.min(6.5,Math.max(1.7,c[3]*.0055)),GAP=c[3]>900?52:26;
+  if($('cur').checked)for(const p of paths)if(st[p.g].on){let j=0;for(let x=flow%GAP;x<p.l;x+=GAP){while(j<p.seg.length-1&&x>p.seg[j].l+p.seg[j].n)j++;const e=p.seg[j],w=(x-e.l)/e.n,at=q=>{const X=e.a[0]+(e.b[0]-e.a[0])*q,Y=e.a[1]+(e.b[1]-e.a[1])*q;return e.mv?[...shift(p.body,X,Y)]:[X,Y]};
+      const A=at(w),B=at(Math.min(1,w+.05)),C=at(Math.max(0,w-.05)),t=Math.atan2(B[1]-C[1],B[0]-C[0]),k=e.h;if(n[k]>=NA)break;M4.makeRotationZ(t).scale(new THREE.Vector3(s,s,1)).setPosition(A[0],A[1],e.a[2]+(e.b[2]-e.a[2])*w+1);AR[k][0].setMatrixAt(n[k],M4);M4.elements[14]+=.15;AR[k][1].setMatrixAt(n[k]++,M4)}}
+  AR.forEach((r,k)=>r.forEach(m=>{m.count=n[k];m.instanceMatrix.needsUpdate=true}))}
+// panel: state of each group and the hottest point over one step
+const PX=x=>30+x*262, PY=T=>94-(T-20)/250*82;
+$('sig').innerHTML=`<table><thead><tr><th>Group</th><th>voltage</th><th>current</th><th>hottest point</th></tr></thead><tbody>${['B','D','P'].map(k=>`<tr><td><i style="background:${GR[k].col}"></i>${GR[k].name} × ${GR[k].n}</td><td id="v${k}"></td><td id="i${k}"></td><td id="t${k}"></td></tr>`).join('')}</tbody></table>
+<svg viewBox="0 0 296 124" role="img" aria-label="Highest arm temperature of the three groups during one step">${[0,1,2,3,4,5,6].map(i=>`<line x1="${PX(i/6)}" x2="${PX(i/6)}" y1="8" y2="94" stroke="var(--line)" stroke-width=".7"/>`).join('')}${[20,140,260].map(T=>`<line x1="30" x2="292" y1="${PY(T)}" y2="${PY(T)}" stroke="var(--line)" stroke-width=".7"/><text x="26" y="${PY(T)+4}" text-anchor="end">${T}</text>`).join('')}${['B','D','P'].map(k=>{const g=GR[k];return`<polyline fill="none" stroke="${g.col}" stroke-width="2" id="c${k}"/>`}).join('')}<line id="cs" y1="4" y2="96" stroke="var(--ink)" stroke-width="1.6"/>${[0,2.22,4.44,6.67].map(v=>`<text x="${PX(v/MS)}" y="107" text-anchor="${v>6?'end':'middle'}">${v}</text>`).join('')}<text x="161" y="120" text-anchor="middle" id="ax"></text></svg><div id="note"></div>`;
+let shown=0; function curves(){const d=dir||1;if(d==shown)return;shown=d;for(const k in GR){const g=GR[k];$('c'+k).setAttribute('points',[...Array(121)].map((_,i)=>{const x=i/120,j=((x*6-g.at[d]+6)%6)*20;return PX(x).toFixed(1)+','+PY(lerp(g.t.M,j)).toFixed(1)}).join(' '))}$('ax').textContent=`time in one ${d>0?'forward':'backward'} step [ms]; left axis: °C`}
+function panel(st){curves();const any=$('cur').checked||$('hot').checked;$('sig').style.display=any?'block':'none';$('key').style.top=any&&stage.clientWidth<600?$('sig').offsetHeight+14+'px':'';if(!any)return;
+  for(const k in GR){const s=st[k],g=GR[k];$('v'+k).textContent=mode=='sweep'?'pulsed':s.on?s.V.toFixed(1)+' V':'off';$('i'+k).textContent=s.on?(3.17*g.n).toFixed(1)+' mA':mode=='sweep'?'pulsed':'0 mA';$('t'+k).textContent=Math.round(s.M)+' °C'}
+  const x=PX(mode=='sweep'?0:frac);$('cs').setAttribute('x1',x);$('cs').setAttribute('x2',x);$('cs').style.display=mode=='sweep'||!frac||!dir?'none':'';
+  $('note').textContent=mode=='sweep'?'Fast sweep: mean temperature of one step.':!frac?'At rest: no current, no heat. The pawls hold the wheel.':!dir?'Pause: no current. The pawls hold the wheel.':'Shown 1000 times slower than real time.'}
+// ---- state ----
+let st={}, step=45, frac=0, mode='', dir=1, up=1, want=1, tail=true, rest=0, prog=[];   // dir: 1 forward, -1 backward, 0 pause; want: chosen direction; tail: the drive pawl is still lifted from the step before
+const PH=['drive pawl meshes with the teeth','brake releases the wheel','actuators push the wheel 2°','brake holds the wheel','drive pawl lifts out','drive pawl returns'], PB=['drive pawl lifts out','actuators advance with the pawl lifted','drive pawl meshes with the teeth','brake releases the wheel','actuators cool and pull the wheel back 2°','brake holds the wheel'];
+const ez=t=>{t=cl(t/.6);return t*t*(3-2*t)};
+function pose(){
+  const f=frac*6, on=(a,b)=>ez(f-a)*(1-ez(f-b)); let br=0,dr=0,pu=0,th=step*2-90;
+  if(!frac)pu=rest?1-ez(1-rest):0;
+  else if(dir>0){br=on(1,3);dr=on(2,5);pu=f<4?(tail?1-ez(f):0):ez(f-4);th+=2*ez(f-2)}
+  else if(dir<0){br=on(3,5);dr=on(1,4);pu=(tail?1:ez(f))*(1-ez(f-2));th-=2*ez(f-4)}       // the wheel follows the drive bar back while it cools
+  else pu=tail?1-ez(f):0;
+  wheel.rotation.z=th*PI/180; shape(8*dr,SH*(1-pu),SH*(1-br));
+  const m=cl(up/.55), s=cl((up-.55)/.45); pivot.mirror.rotation.x=m*PI/2; pivot.braceR.rotation.y=-s*PI/2; pivot.braceL.rotation.y=s*PI/2;
+  const go=frac&&mode!='sweep', n=step+(frac>0&&dir>0?1:0), w=mode=='demo'&&dir?`, ${dir>0?'forward '+(9-prog.length):'back '+(4-prog.length)} of 4`:go&&dir<0?`, one step back to ${String(step*2-92).replace('-','−')}°`:mode=='sweep'&&dir<0?', sweeping back':`, step ${Math.min(n,90)} of 90`;
+  $('read').innerHTML=up<1?`Mirror ${Math.round(m*90)}°, braces ${Math.round(s*90)}° from the chip`:`Angle <b>${th.toFixed(frac?1:0).replace('-','−')}°</b>${w}<br>${go?(dir?(dir>0?PH:PB)[Math.min(5,Math.floor(f))]:'pause, the pawls hold the wheel'):'Real time at 150 steps/s: '+((mode=='sweep'&&dir<0?180-step:n)/150).toFixed(2)+' s'}`;
+  $('ang').value=step*2-90; $('up').value=up*100; $('tm').value=mode=='sweep'?0:frac*1000;
+  st={};for(const k in GR)st[k]=now(k);if($('hot').checked)paintHeat(st);panel(st);
+}
+function next(t){                                                                       // direction of the next step; false when there is none
+  if(mode=='demo'){if(!prog.length)return false;dir=prog.shift()}
+  else if(mode=='sweep'){if(dir>0&&step>=90)dir=-1;else if(dir<0&&step<=0)return false}
+  else{dir=want;if(dir>0?step>=90:step<=0)return false}
+  tail=t;return true}
+function set(m){
+  if(mode==m){if(m!='play')halt();mode='';ui();return}
+  if(m!='play'||mode=='sweep')frac=0;
+  mode=m;up=1;rest=0;
+  if(!frac){if(m=='sweep'){step=0;dir=1}else if(m=='demo'){if(step>86)step=45;prog=[1,1,1,1,0,-1,-1,-1,-1]}else if(want>0&&step>=90)step=0;else if(want<0&&step<=0)step=90;next(false);frac=1e-6}
+  ui()}
+function halt(){rest=frac==0&&dir>0?1:0;frac=0;mode='';dir=want;tail=true}
+function way(d){want=d;if(!mode&&d!=dir){if(frac)step+=dir;dir=d;tail=true}ui()}               // paused inside a step: show the same step in the other direction
+function ui(){for(const [i,m,a,b] of [['play','play','Play steps','Pause'],['demo','demo','4 forward, 4 back','Stop'],['sweep','sweep',innerWidth<601?'Sweep 180°':'Sweep 180° and back','Stop sweep']]){$(i).textContent=mode==m?b:a;$(i).setAttribute('aria-pressed',mode==m)}
+  $('fwd').setAttribute('aria-pressed',want>0);$('rev').setAttribute('aria-pressed',want<0);dirty=1}
+let dirty=1; $('play').onclick=()=>set('play'); $('sweep').onclick=()=>set('sweep'); $('demo').onclick=()=>set('demo'); $('fwd').onclick=()=>way(1); $('rev').onclick=()=>way(-1);
+$('ang').oninput=e=>{mode='';frac=rest=0;dir=want;step=(+e.target.value+90)/2;if(up<1){up=1;$('up').value=100}ui()};
+$('up').oninput=e=>{mode='';frac=rest=0;dir=want;up=e.target.value/100;if(up<1)step=45;ui()};
+const inside=()=>{dir=want;tail=true;rest=0;up=1;step=dir>0?Math.min(step,89):Math.max(step,1)};      // a step can start from here
+$('tm').oninput=e=>{mode='';if(dir!=want)step+=dir;inside();frac=e.target.value/1000;ui()};
+$('lb').onchange=()=>dirty=1;
+function begin(e){if(e.target.checked&&!mode&&!frac){if(matchMedia('(prefers-reduced-motion: reduce)').matches){inside();frac=.45}else set('play')}dirty=1}      // at rest there is nothing to see, so start the steps
+$('cur').onchange=begin; $('hot').onchange=e=>{heatOn(e.target.checked);begin(e)};
+// ---- camera ----
+const V={Overview:[-60,-150,20,1550,-112,38],'Mirror':[0,60,85,640,-62,24],'Teeth and pawls':[0,-236,0,175,-105,38],'Drive actuators':[-420,-256,0,800,-100,42],'One actuator':[-508,-100,0,480,-112,48],'Hinges':[0,70,0,190,-115,42],'Top':[-80,-160,0,2150,-90,89.9]};
+let c=[...V.Overview], goal=null;
+$('views').innerHTML=Object.keys(V).map(k=>`<button type="button" data-v="${k}">${k}</button>`).join('');
+$('views').onclick=e=>{const v=e.target.dataset.v;if(v){goal=[...V[v]];dirty=1}};
+const pts=new Map(); let last=null;
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY,e.button||e.shiftKey?1:0]);last=null;goal=null});
+stage.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
+  if(pts.size==1){p[2]?pan(dx,dy):(c[4]-=dx*.35,c[5]=Math.min(89.9,Math.max(3,c[5]+dy*.3)))}
+  else{const [a,b]=[...pts.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last)c[3]=lim(c[3]*last/l);last=l;pan(dx/2,dy/2)}dirty=1});
+for(const n of ['pointerup','pointercancel'])stage.addEventListener(n,e=>{pts.delete(e.pointerId);last=null});
+stage.addEventListener('contextmenu',e=>e.preventDefault());
+stage.addEventListener('wheel',e=>{e.preventDefault();goal=null;c[3]=lim(c[3]*Math.exp(e.deltaY*.001));dirty=1},{passive:false});
+const lim=v=>Math.min(3500,Math.max(40,v));
+function pan(dx,dy){const k=c[3]*.0011,a=c[4]*PI/180;c[0]+=(dx*Math.sin(a))*k+dy*Math.cos(a)*-k;c[1]+=(-dx*Math.cos(a))*k+dy*Math.sin(a)*-k}
+// ---- labels ----
+const L=[['Mirror, 120 × 220 µm',()=>pivot.mirror.localToWorld(new THREE.Vector3(0,205,0))],['Side brace',()=>pivot.braceR.localToWorld(new THREE.Vector3(110,120,0))],['Toothed wheel, Ø 458 µm',()=>wheel.localToWorld(new THREE.Vector3(-150,-60,4))],['Staple hinge',()=>wheel.localToWorld(new THREE.Vector3(35,66,6))],['Hub',()=>new THREE.Vector3(0,0,7)],
+ ['Drive pawl',()=>new THREE.Vector3(-23,-246,6)],['Brake pawl',()=>new THREE.Vector3(23,-246,6)],['10 drive actuators',()=>new THREE.Vector3(-430,-400,4)],['3 pusher actuators',()=>new THREE.Vector3(120,-560,4)],['Brake actuator',()=>new THREE.Vector3(170,-276,4)],['Bond pad',()=>new THREE.Vector3(-600,45,6)]]
+ .map(([t,f])=>{const e=document.createElement('div');e.className='lab';e.textContent=t;stage.append(e);return{e,f,ok:()=>$('lb').checked}});
+const lab=(t,f,ok,cls='')=>{const e=document.createElement('div');e.className='lab '+cls;e.textContent=t;stage.append(e);L.unshift({e,f,ok})}, v3=(x,y,z)=>()=>new THREE.Vector3(x,y,z), near=()=>c[3]<560&&$('lb').checked;
+for(const [t,v,u] of [['Hot arm',1.25,120],['Cold arm',12.5,100],['Flexure',5.75,222],['+ bar',30,284],['− bar',60,322],['Return path in Poly0, under the + bar',13.5,296]]) lab(t,v3(...AC[0].at(v,u),5),()=>near()&&($('cur').checked||$('hot').checked)),L[0].g=v==1.25?'hot':v==12.5?'cold':'';
+for(const [g,p,m] of [['D',[-600,45],[-480,163]],['D',[-600,-557],[-480,-675]],['P',[278,-710],[396,-550]],['B',[316,-184],[434,-268.5]]]){lab('+',v3(...p,7),()=>$('cur').checked&&st[g].on,'volt');L[0].g=g;lab('0 V',v3(...m,7),()=>$('cur').checked&&st[g].on,'volt')}
+function labels(w,h){const o=stage.getBoundingClientRect(),used=['key','read','sig'].map(i=>{const r=$(i).getBoundingClientRect();return[r.x-o.x+r.width/2,r.y-o.y+r.height/2,r.width/2,r.height/2]}),hit=(x,y,a,b)=>used.some(u=>Math.abs(u[0]-x)<u[2]+a&&Math.abs(u[1]-y)<u[3]+b);for(const {e,f,ok:show,g} of L){if(g=='hot'||g=='cold'){const r=st.D.row,T=Math.round(r?lerp(r,(g=='hot'?120:342)/482*48):20);e.textContent=(g=='hot'?'Hot arm, 2.5 µm wide':'Cold arm, 16 µm wide')+($('hot').checked?`: ${T} °C`:'')}else if(g)e.textContent='+'+st[g].V.toFixed(1)+' V';const v=f().project(cam),x=(v.x+1)/2*w,y=(1-v.y)/2*h;let ok=show()&&v.z<1&&x>30&&x<w-30&&y>16&&y<h-20;
+  if(ok){e.style.display='block';const a=e.offsetWidth/2+3,b=e.offsetHeight/2+3;const xx=Math.max(a,Math.min(w-a,x)),yy=[y-b,y-3*b,y+b,y+3*b].find(v=>v>b&&!hit(xx,v,a,b));if(yy===undefined)ok=false;else{used.push([xx,yy,a,b]);e.style.transform=`translate(${xx-a}px,${yy-b}px)`}}if(!ok)e.style.display='none'}}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches; let show=calm?0:1, clock=0; if(show){up=0;c=[-20,-40,60,1750,-150,30]}
+const stop=()=>{if(show){show=0;if(up<1&&!mode){up=1;ui()}}};
+for(const e of ['pointerdown','wheel','keydown'])addEventListener(e,stop,{capture:true,passive:true});
+if(innerWidth<601)$('lb').checked=false;
+$('more').onclick=e=>{const a=e.target.form.classList.toggle('all');e.target.textContent=a?'Less':'More';e.target.setAttribute('aria-expanded',a)};
+function opening(dt){clock+=dt;const x=cl(clock/5.5),q=x*x*(3-2*x);up=cl((clock-.6)/3.6);up=up*up*(3-2*up);const a=[-20,-40,60,1750,-150,30],b=V.Overview;for(let i=0;i<6;i++)c[i]=a[i]+(b[i]-a[i])*q;if(clock>5.5)c[4]=b[4]+14*Math.sin((clock-5.5)*.22);if(clock>62)show=0;dirty=1}
+let W=0,H=0,t0=0;
+function frame(t){const dt=Math.min(.05,(t-t0)/1000);t0=t;const w=stage.clientWidth,h=stage.clientHeight;
+  if(w!=W||h!=H){W=w;H=h;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=1}
+  if(show)opening(dt);
+  if(goal){let s=0;for(let i=0;i<6;i++){const g=goal[i]-c[i];c[i]+=g*(matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,dt*6));s+=Math.abs(g)}if(s<.3){c=goal;goal=null}dirty=1}
+  if(mode){frac+=dt/(mode=='sweep'?.11:$('cur').checked||$('hot').checked?1000*MS/1000:mode=='demo'?2.4:3.6);if(mode!='sweep')flow+=dt*45;if(frac>=1){frac-=1;step+=dir;if(!next(dir>0)){frac=0;halt();ui()}}dirty=1}
+  else if(rest){rest=Math.max(0,rest-dt*1.6);dirty=1}
+  if(dirty){dirty=0;pose();arrows(st);const k=c[3]*Math.max(1,1.25/cam.aspect),a=c[4]*PI/180,e=c[5]*PI/180;cam.position.set(c[0]+k*Math.cos(e)*Math.cos(a),c[1]+k*Math.cos(e)*Math.sin(a),c[2]+k*Math.sin(e));cam.lookAt(c[0],c[1],c[2]);cam.updateMatrixWorld();scene.updateMatrixWorld();
+    reflect();ren.render(scene,cam);labels(w,h)}
+  requestAnimationFrame(frame)}
+new MutationObserver(()=>dirty=1).observe(document.documentElement,{attributes:true});
+window.VIEW={state:()=>({st,mode,frac,step,dir,angle:wheel.rotation.z*180/PI,parts:[...D]}),go(v,s,f,u,d=1,t=true){show=0;c=[...(V[v]||v)];goal=null;mode='';rest=0;dir=want=d;tail=t;step=s;frac=f;up=u;ui()},ready:true};
+ui(); requestAnimationFrame(frame);
+}
+</script></body></html>

@@ -1,0 +1,10 @@
+TILT: worst 1.44 deg; random play: 95 % of cases below 0.69 deg, 99.8 % below 1 deg
+  wheel rocking  limit 0.44 deg
+  mirror hinge   limit 0.21 deg
+  tab in slot    limit 0.07 deg
+  brace sliding  limit 0.21 deg
+  brace leaning  limit 0.51 deg
+
+WEAR, F = 12.8 uN
+  hub radius 25 um: 1.2e+04 to 5.4e+04 turns = 2.1e+06 to 9.7e+06 steps
+  hub radius 15 um: 2.0e+04 to 9.0e+04 turns = 3.6e+06 to 1.6e+07 steps

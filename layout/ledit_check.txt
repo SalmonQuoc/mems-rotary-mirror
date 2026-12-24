@@ -1,0 +1,67 @@
+L-Edit Win64 16.30.20150626.05:33:01
+
+1. IMPORTED CELLS (sizes in um), 9 pad names
+  GROUND                7 shapes  0 cells inside   626.00 x 670.50
+  WHEEL               172 shapes  0 cells inside   482.50 x 444.25
+  HUB                  10 shapes  0 cells inside   96.00 x 96.00
+  MIRROR               34 shapes  0 cells inside   224.00 x 221.00
+  BRACE                23 shapes  0 cells inside   209.00 x 174.00
+  THERMAL_ACTUATOR      9 shapes  0 cells inside   36.50 x 327.00
+  DRIVE_ROW            17 shapes  5 cells inside   326.50 x 465.50
+  PUSHER_ROW           15 shapes  3 cells inside   267.00 x 465.50
+  BRAKE_ROW            12 shapes  1 cells inside   184.50 x 452.00
+  PAWLS                 4 shapes  0 cells inside   541.00 x 418.00
+  TOP_ROTARY_MIRROR     0 shapes 11 cells inside   1134.00 x 1200.00
+  all shapes: 303
+
+2. SHAPES IN EACH LAYER
+  POLY0    GDS  13     9
+  DIMPLE   GDS  50    29
+  ANCHOR1  GDS  43    10
+  POLY1    GDS  45    31
+  VIA      GDS  47    22
+  ANCHOR2  GDS  52     1
+  POLY2    GDS  49    20
+  METAL    GDS  51     7
+  HOLE1    GDS   0   166
+  HOLE2    GDS   1     8
+  LABELS   GDS 100     0
+
+3. DESIGN RULES IN THE FILE (MUMPs handbook Rev. 7.0, Tables 2.3 to 2.6)
+   1  POLY0 width 2 um
+   2  POLY0 space 2 um
+   3  DIMPLE width 2 um
+   4  DIMPLE space 3 um
+   5  ANCHOR1 width 3 um
+   6  ANCHOR1 space 2 um
+   7  POLY1 width 2 um
+   8  POLY1 space 2 um
+   9  VIA width 2 um
+  10  VIA space 2 um
+  11  ANCHOR2 width 3 um
+  12  ANCHOR2 space 2 um
+  13  POLY2 width 2 um
+  14  POLY2 space 2 um
+  15  METAL width 3 um
+  16  METAL space 3 um
+  17  HOLE1 width 3 um
+  18  HOLE1 space 3 um
+  19  HOLE2 width 3 um
+  20  HOLE2 space 3 um
+  21  B: POLY0 around ANCHOR1 4 um
+  22  E: POLY0 around ANCHOR2 5 um
+  23  G: POLY1 around ANCHOR1 4 um
+  24  N: POLY1 around DIMPLE 4 um
+  25  J: POLY2 around ANCHOR2 5 um
+  26  M: POLY2 around METAL 3 um
+  27  K: POLY1 to ANCHOR2 3 um
+
+4. RULE CHECK OF THE WHOLE CHIP
+  errors, 27 rules: 0
+  corners below 90 degrees: 12
+  edges at any angle (allowed, handbook p. 13; at most 1000 are counted): 1000
+  points off the 0.25 um grid: 0
+  errors with the grid check on, as saved in the file: 0
+
+picture saved, file saved
+DONE

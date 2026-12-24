@@ -1,5 +1,9 @@
 * text=auto eol=lf
+*.gds binary
+*.tdb binary
+*.pdf binary
+*.png binary
 *.jpg binary
 *.gif binary
 index.html linguist-generated
-*.png binary
+scripts/vendor/** linguist-vendored

@@ -1,0 +1,68 @@
+1. MANDATORY WIDTH AND SPACE (Table 2.3)
+  ok   POLY0 width >= 2: 0
+  ok   POLY0 space >= 2: 0
+  ok   ANCHOR1 width >= 3: 0
+  ok   ANCHOR1 space >= 2: 0
+  ok   DIMPLE width >= 2: 0
+  ok   DIMPLE space >= 3: 0
+  ok   POLY1 width >= 2: 0
+  ok   POLY1 space >= 2: 0
+  ok   VIA width >= 2: 0
+  ok   VIA space >= 2: 0
+  ok   ANCHOR2 width >= 3: 0
+  ok   ANCHOR2 space >= 2: 0
+  ok   POLY2 width >= 2: 0
+  ok   POLY2 space >= 2: 0
+  ok   METAL width >= 3: 0
+  ok   METAL space >= 3: 0
+  ok   HOLE1 width >= 3: 0
+  ok   HOLE1 space >= 3: 0
+  ok   HOLE2 width >= 3: 0
+  ok   HOLE2 space >= 3: 0
+  ok   Poly1 after etching, width >= 2: 0
+  ok   Poly1 after etching, space >= 2: 0
+  ok   Poly2 after etching, width >= 2: 0
+  ok   Poly2 after etching, space >= 2: 0
+2. ENCLOSURE AND SPACING (Tables 2.4-2.6, advisory)
+  ok   B  POLY0 around ANCHOR1: enclosure >= 4: 0
+  ok   A  POLY0 to other ANCHOR1 >= 4: 0
+  ok   E  POLY0 around ANCHOR2: enclosure >= 5: 0
+  ok   G  POLY1 around ANCHOR1: enclosure >= 4: 0
+  ok   N  POLY1 around DIMPLE: enclosure >= 4: 0
+  ok   J  POLY2 around ANCHOR2: enclosure >= 5: 0
+  ok   M  POLY2 around METAL: enclosure >= 3: 0
+  ok   K  POLY1 to ANCHOR2 >= 3: 0
+  ok   H  POLY1 around VIA, outside the stacked teeth: enclosure >= 4: 0
+  ok   L  POLY2 around VIA, outside the stacked teeth: enclosure >= 4: 0
+  ok   T  HOLE2 around HOLE1 at the hub: enclosure >= 2: 0
+  ok   Stacked areas: VIA beyond POLY1 sheet by 5 (Sec. 2.3.10): 0
+3. RELEASE
+  farthest covered point, Poly1: 20.0 um (square holes 30 um apart give 21.2)
+  farthest covered point, Poly2: 12.7 um (square holes 30 um apart give 21.2)
+4. PARTS AND ANCHORS
+  anchored fixed part at (-436, -648)
+  anchored fixed part at (368, -554)
+  anchored fixed part at (406, -268)
+  anchored brake actuator and pawl
+  FREE     wheel
+  anchored drive + pusher + drive pawl
+  FREE     left brace
+  FREE     right brace
+  anchored fixed part at (-436, 136)
+  FREE     mirror
+  anchored fixed part at (0, 390)
+  anchored hub
+  ok   free parts are exactly wheel, mirror and two braces
+  ok   Every anchor is covered by polysilicon: 0
+  ok   ANCHOR1 openings: 51 (14 actuators x 3 + 9 pads = 51)
+5. MOVEMENT
+  ok   Wheel turns -90 to +90 deg with the pawls retracted as drawn: 0
+  ok   both pawls meshed before the step: overlap with the wheel 0.00 um2 (largest of 90 steps)
+  ok   drive pawl after its 8 um push, 0.7 um lower on the arc: overlap with the wheel 0.43 um2 (largest of 90 steps)
+  ok   brake pawl meshed after the step: overlap with the wheel 0.00 um2 (largest of 90 steps)
+  ok   drive pawl lifted 6.5 um, returning: overlap with the wheel 0.00 um2 (largest of 90 steps)
+  gap between drive pawl and wheel as drawn: about 3.00 um
+6. HINGES, turning the pin from 0 to 90 deg
+  ok   2 x 2 um pin: smallest free space 0.67 um sideways, 1.17 um in height
+  ok   no Poly2 lies over a plate that has to swing up
+RESULT: all checks passed

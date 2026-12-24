@@ -1,0 +1,7 @@
+gdstk==1.0.3
+klayout==0.30.14
+matplotlib==3.11.2
+numpy==2.5.3
+pillow==13.0.0
+scipy==1.18.1
+shapely==2.2.0
