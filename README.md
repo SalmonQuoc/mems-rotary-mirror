@@ -62,7 +62,7 @@ The full explanation is in [docs/design_choices.pdf](docs/design_choices.pdf) an
 
 | Path | Content |
 |---|---|
-| [`index.html`](index.html) | The 3D model, one file that also works offline |
+| [`index.html`](index.html) | The 3D model, one file that also works offline. Two looks to choose from: realistic and classic ([open in the classic look](https://salmonquoc.github.io/mems-rotary-mirror/?look=classic)) |
 | [`docs/`](docs/) | [Report](docs/report.pdf), [calculations with all equations](docs/calculations.pdf), [design choices](docs/design_choices.pdf), [process flow](docs/process_flow.pdf), [material properties](docs/material_properties.pdf), [sources](docs/references.md) |
 | [`layout/`](layout/) | Layout as GDSII and L-Edit file, with the results of the rule checks |
 | [`matlab/`](matlab/) | Simulation of temperature, bending, motion and angle, with the results |

@@ -9,6 +9,7 @@
 <meta property="og:image" content="https://salmonquoc.github.io/mems-rotary-mirror/media/social_preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f161e">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>{let k=new URLSearchParams(location.search).get('look');try{k=k||localStorage.getItem('mirror-look')}catch{} if(k=='classic')Object.assign(document.documentElement.dataset,{look:k,theme:'light'})}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f161e);--ink:light-dark(#16191c,#eef2f6);--line:light-dark(#c4c9cd,#33414f);--panel:light-dark(#ffffff,#17212c);--acc:light-dark(#b3261e,#ff5c93)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,6 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Se
 header{padding:10px 16px 6px;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
 h1{font-size:22px;line-height:1.15;margin:0;font-weight:650;letter-spacing:-.01em}header p{margin:0;font-size:14px;opacity:.85}header a{color:var(--acc);text-decoration:none}header a:hover{text-decoration:underline}#by{margin-left:auto}
 #stage{background:radial-gradient(120% 90% at 62% 18%,light-dark(#ffffff,#263544),var(--bg) 70%);position:relative;flex:1;min-height:180px;overflow:hidden;touch-action:none;cursor:grab}
+[data-look=classic] body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif}[data-look=classic] #stage{background:var(--bg)}
 canvas{display:block;width:100%;height:100%}
 .lab{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;background:var(--panel);border:1px solid var(--line);padding:2px 6px;border-radius:3px;pointer-events:none;white-space:nowrap}
 #read{position:absolute;left:12px;bottom:10px;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;pointer-events:none}
@@ -48,6 +50,7 @@ label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px}inp
 <div class="g adv" id="views"></div>
 <label for="cur"><input type="checkbox" id="cur"> Current</label>
 <label for="hot"><input type="checkbox" id="hot"> Heat</label>
+<div class="g adv" id="looks" role="group" aria-label="Look of the 3D model"><button type="button" data-l="realistic">Realistic look</button><button type="button" data-l="classic">Classic look</button></div>
 <button type="button" id="more" aria-expanded="false">More</button>
 <label for="lb" class="adv"><input type="checkbox" id="lb" checked> Labels</label>
 </form>
@@ -55,30 +58,35 @@ label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px}inp
 <script>
 {
 const DATA=/*DATA*/null, SIM=/*SIM*/null, $=i=>document.getElementById(i), stage=$('stage'), PI=Math.PI, YH=66, XB=100, ZH=2.25, SH=6.5;
-const COL={poly0:0xe58a2e,poly1:0x3fb3a2,poly2:0x4a78d8,metal:0xf5bd2f,mirror:0xd3dbe2,nitride:0x25323f};
-const KEY=[['poly2','Poly2, 1.5 µm'],['poly1','Poly1, 2.0 µm'],['mirror','Mirror (Poly1)'],['poly0','Poly0, 0.5 µm'],['metal','Metal on pads'],['nitride','Nitride on silicon']].map(([c,t])=>`<span><i style="background:#${COL[c].toString(16).padStart(6,'0')}"></i>${t}</span>`).join('');
+// two looks: realistic (dark, shadows, reflections) and classic (white, flat colours, as in the figures of the report)
+const LOOK={
+  realistic:{col:{poly0:0xe58a2e,poly1:0x3fb3a2,poly2:0x4a78d8,metal:0xf5bd2f,mirror:0xd3dbe2,nitride:0x25323f},grey:{poly0:0x6d7780,poly1:0x9aa3ab,poly2:0x7f8992,metal:0x59636c,mirror:0xaab3ba,nitride:0x1c2731},
+    theme:'dark',bar:'#0f161e',sky:[0x5a6672,1.15],sun:[0xfff6ea,2.7,[-700,-620,980],[-80,-160,0]],edge:[0x0b1016,.35],glow:0},
+  classic:{col:{poly0:0xe58a2e,poly1:0x45a89a,poly2:0x3b5fa6,metal:0xf2c414,mirror:0xdfe7ec,nitride:0xb9a9d1},grey:{poly0:0xb4b8bd,poly1:0xc9ccd0,poly2:0x9da2a8,metal:0x868b91,mirror:0xe4e7ea,nitride:0xe6e7e9},
+    theme:'light',bar:'#ffffff',sky:[0x8a8f94,1.7],sun:[0xffffff,2.2,[-500,-700,900],[0,0,0]],edge:[0x1d2226,.55],glow:0x40484e}};
+let look=document.documentElement.dataset.look=='classic'?'classic':'realistic', COL=LOOK[look].col;
+const hex=n=>'#'+n.toString(16).padStart(6,'0'), KEY=()=>[['poly2','Poly2, 1.5 µm'],['poly1','Poly1, 2.0 µm'],['mirror','Mirror (Poly1)'],['poly0','Poly0, 0.5 µm'],['metal','Metal on pads'],['nitride','Nitride on silicon']].map(([c,t])=>`<span><i style="background:${hex(COL[c])}"></i>${t}</span>`).join('');
 // colour scale of the arm temperature: turbo, 0 to 300 °C, as in the MATLAB and report figures
 const turbo=x=>{x=Math.min(1,Math.max(0,x));const p=c=>Math.min(1,Math.max(0,c[0]+x*(c[1]+x*(c[2]+x*(c[3]+x*(c[4]+x*c[5]))))));return[p([.13572138,4.6153926,-42.66032258,132.13108234,-152.94239396,59.28637943]),p([.09140261,2.19418839,4.84296658,-14.18503333,4.27729857,2.82956604]),p([.1066733,12.64194608,-60.58204836,110.36276771,-89.90310912,27.34824973])]};
 const TMAX=300, LUT=new Float32Array(903); for(let i=0;i<=300;i++){const c=new THREE.Color().setRGB(...turbo(i/300),THREE.SRGBColorSpace);LUT.set([c.r,c.g,c.b],3*i)}
-const HEATKEY=`<span>Arm temperature [°C]</span><div id="bar" style="background:linear-gradient(90deg,${[...Array(16)].map((_,i)=>`rgb(${turbo(i/15).map(v=>Math.round(v*255))})`)})"></div><div id="tick"><span>0</span><span>100</span><span>200</span><span>300</span></div><span><i style="background:#9aa3ab"></i>Not calculated</span>`;
-$('key').innerHTML=KEY; const ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); stage.prepend(ren.domElement); ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const HEATKEY=()=>`<span>Arm temperature [°C]</span><div id="bar" style="background:linear-gradient(90deg,${[...Array(16)].map((_,i)=>`rgb(${turbo(i/15).map(v=>Math.round(v*255))})`)})"></div><div id="tick"><span>0</span><span>100</span><span>200</span><span>300</span></div><span><i style="background:${hex(LOOK[look].grey.poly1)}"></i>Not calculated</span>`;
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); stage.prepend(ren.domElement); ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,5,8000); cam.up.set(0,0,1);
-scene.add(new THREE.HemisphereLight(0xffffff,0x5a6672,1.15));
-const sun=new THREE.DirectionalLight(0xfff6ea,2.7); sun.position.set(-700,-620,980); sun.target.position.set(-80,-160,0); scene.add(sun,sun.target);
+const sky=new THREE.HemisphereLight(0xffffff), sun=new THREE.DirectionalLight(); scene.add(sky,sun,sun.target);
 const rim=new THREE.DirectionalLight(0x9ec4ff,.9); rim.position.set(900,700,500); scene.add(rim);
-ren.shadowMap.enabled=true; ren.shadowMap.type=THREE.PCFSoftShadowMap; sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0004; sun.shadow.normalBias=.5; sun.shadow.radius=3;
+ren.shadowMap.enabled=true; ren.shadowMap.type=THREE.PCFSoftShadowMap; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0004; sun.shadow.normalBias=.5; sun.shadow.radius=3;
 Object.assign(sun.shadow.camera,{left:-860,right:860,top:860,bottom:-860,near:100,far:3200});
 // surroundings that metal and mirror reflect: a dark room with two bright panels
 const room=new THREE.Scene(); room.background=new THREE.Color(0x18222d);
 for(const [x,y,z,w,h,k] of [[-9,-7,8,9,6,7],[9,5,7,6,5,4],[0,0,11,8,8,1.6]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m)}
 const pm=new THREE.PMREMGenerator(ren), ENV=pm.fromScene(room,.05).texture;
-const mats={}; for(const k in COL) mats[k]=new THREE.MeshStandardMaterial({color:COL[k],roughness:k=='mirror'?.25:k=='metal'?.38:k=='nitride'?.5:.55,metalness:k=='metal'?.75:k=='mirror'?.6:0,envMap:ENV,envMapIntensity:k=='metal'||k=='mirror'?1:.35,side:THREE.DoubleSide});
-const GREY={poly0:0x6d7780,poly1:0x9aa3ab,poly2:0x7f8992,metal:0x59636c,mirror:0xaab3ba,nitride:0x1c2731}, hotMat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}), arms=[];
+const mats={}; for(const k in COL) mats[k]=new THREE.MeshStandardMaterial({side:THREE.DoubleSide});
+const hotMat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}), arms=[];
 const chip=new THREE.Mesh(new THREE.BoxGeometry(1300,1360,30),mats.nitride); chip.position.set(-80,-160,-15); chip.receiveShadow=true; scene.add(chip);
 // bodies: the wheel carries the mirror and the braces; each hinged plate turns about its own hinge line
 const wheel=new THREE.Group(), pivot={}; scene.add(wheel);
 for(const [n,x,y] of [['mirror',0,YH],['braceR',XB,0],['braceL',-XB,0]]){const g=new THREE.Group();g.position.set(x,y,ZH);wheel.add(g);pivot[n]=g}
-const bend=[], edge=new THREE.LineBasicMaterial({color:0x0b1016,transparent:true,opacity:.35}); let plate=null;
+const bend=[], edge=new THREE.LineBasicMaterial({transparent:true}); let plate=null;
 function outline(o){const v=[],q=pivot[o.b]?pivot[o.b].position:{x:0,y:0};       // outlines of the drawn shapes, without triangle edges
   for(const s of o.p)for(const r of s){const n=r.length;
     for(let i=0;i<n;i+=2){const j=(i+2)%n,h=(i+n-2)%n,X=r[i]/4-q.x,Y=r[i+1]/4-q.y,U=r[j]/4-q.x,T=r[j+1]/4-q.y,ax=r[i]-r[h],ay=r[i+1]-r[h+1],bx=r[j]-r[i],by=r[j+1]-r[i+1];
@@ -138,7 +146,13 @@ function now(k){const g=GR[k];if(mode=='sweep')return{on:0,V:0,M:Math.max(...g.m
   const x=((f-g.at[dir||1]+6)%6)*20,on=x<g.len*20,i=Math.min(119,Math.floor(x)),w=x-i,a=g.t.T[i],b=g.t.T[i+1];
   return{on,V:on?(i+1>=g.len*20?g.t.V[i]:lerp(g.t.V,x)):0,M:lerp(g.t.M,x),row:a.map((v,j)=>v+(b[j]-v)*w)}}
 function paintHeat(st){for(const q of arms){const c=q.c.array;for(let i=0;i<q.s.length;i++){const r=q.k[i]&&st[q.k[i]].row,T=r?lerp(r,q.s[i]/482*48):20,j=3*Math.round(Math.min(TMAX,T));c[3*i]=LUT[j];c[3*i+1]=LUT[j+1];c[3*i+2]=LUT[j+2]}q.c.needsUpdate=true}}
-function heatOn(h){for(const k in COL)mats[k].color.set(h?GREY[k]:COL[k]);for(const q of arms)q.m.material=h?hotMat:q.own;$('key').innerHTML=h?HEATKEY:KEY}
+function heatOn(h){for(const k in COL)mats[k].color.set(h?LOOK[look].grey[k]:COL[k]);for(const q of arms)q.m.material=h?hotMat:q.own;$('key').innerHTML=h?HEATKEY():KEY()}
+function setLook(n){look=n;const o=LOOK[n],R=n=='realistic',h=document.documentElement;COL=o.col;h.dataset.look=n;h.dataset.theme=o.theme;document.querySelector('meta[name=theme-color]').content=o.bar;
+  sky.groundColor.set(o.sky[0]);sky.intensity=o.sky[1];sun.color.set(o.sun[0]);sun.intensity=o.sun[1];sun.position.set(...o.sun[2]);sun.target.position.set(...o.sun[3]);
+  rim.visible=sun.castShadow=glass.visible=R;edge.color.set(o.edge[0]);edge.opacity=o.edge[1];mats.mirror.emissive.set(o.glow);
+  for(const k in COL)Object.assign(mats[k],R?{roughness:k=='mirror'?.25:k=='metal'?.38:k=='nitride'?.5:.55,metalness:k=='metal'?.75:k=='mirror'?.6:0,envMap:ENV,envMapIntensity:k=='metal'||k=='mirror'?1:.35}:{roughness:k=='mirror'?.35:.75,metalness:k=='metal'?.35:0,envMap:null}).needsUpdate=true;
+  for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.l==n);heatOn($('hot').checked);dirty=1}
+$('looks').onclick=e=>{const n=e.target.dataset.l;if(n){setLook(n);try{localStorage.setItem('mirror-look',n)}catch{}}};
 // path of the current through each actuator, from the + pad to the − pad: [v, u, z, under the + bar?]
 const PL={D:[-80,40],P:[200,40],B:[-80,4.5]}, paths=[]; {const cnt={D:0,P:0,B:0};
 AC.forEach(a=>{const i=(cnt[a.g]++)%5*40,[p,m]=PL[a.g],o=a.g=='D'?0:0,q=a.g=='D'||a.g=='P'?i:0,b=AC.find(z=>z.g==a.g&&(a.g!='D'||(z.at(0,1)[1]>z.at(0,0)[1])==(a.at(0,1)[1]>a.at(0,0)[1])));
@@ -239,10 +253,10 @@ function frame(t){const dt=Math.min(.05,(t-t0)/1000);t0=t;const w=stage.clientWi
   if(mode){frac+=dt/(mode=='sweep'?.11:$('cur').checked||$('hot').checked?1000*MS/1000:mode=='demo'?2.4:3.6);if(mode!='sweep')flow+=dt*45;if(frac>=1){frac-=1;step+=dir;if(!next(dir>0)){frac=0;halt();ui()}}dirty=1}
   else if(rest){rest=Math.max(0,rest-dt*1.6);dirty=1}
   if(dirty){dirty=0;pose();arrows(st);const k=c[3]*Math.max(1,1.25/cam.aspect),a=c[4]*PI/180,e=c[5]*PI/180;cam.position.set(c[0]+k*Math.cos(e)*Math.cos(a),c[1]+k*Math.cos(e)*Math.sin(a),c[2]+k*Math.sin(e));cam.lookAt(c[0],c[1],c[2]);cam.updateMatrixWorld();scene.updateMatrixWorld();
-    reflect();ren.render(scene,cam);labels(w,h)}
+    if(look=='realistic')reflect();ren.render(scene,cam);labels(w,h)}
   requestAnimationFrame(frame)}
 new MutationObserver(()=>dirty=1).observe(document.documentElement,{attributes:true});
 window.VIEW={state:()=>({st,mode,frac,step,dir,angle:wheel.rotation.z*180/PI,parts:[...D]}),go(v,s,f,u,d=1,t=true){show=0;c=[...(V[v]||v)];goal=null;mode='';rest=0;dir=want=d;tail=t;step=s;frac=f;up=u;ui()},ready:true};
-ui(); requestAnimationFrame(frame);
+setLook(look); ui(); requestAnimationFrame(frame);
 }
 </script></body></html>
