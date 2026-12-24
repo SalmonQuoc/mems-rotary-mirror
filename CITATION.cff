@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this design, please cite it as below."
+type: software
+title: "A mirror that stands up on a chip and turns 180°: design of a stepping rotary mirror in MUMPs"
+authors:
+  - family-names: Nguyen
+    given-names: Huu Quoc Anh
+    affiliation: "University of Science and Technology of Hanoi; exchange student at National Tsing Hua University"
+date-released: 2026-12-24
+url: "https://salmonquoc.github.io/mems-rotary-mirror/"
+repository-code: "https://github.com/SalmonQuoc/mems-rotary-mirror"
+keywords: [MEMS, micromirror, MUMPs, thermal actuator, stepper motor, surface micromachining]

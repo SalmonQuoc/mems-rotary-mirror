@@ -1,0 +1,36 @@
+name: Ask for the design files
+description: Request access to the documents, the layout, the simulation and the scripts
+title: "Access request"
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this request. Please write no private data.
+  - type: input
+    id: who
+    attributes:
+      label: Who are you?
+      description: For example, student or engineer, with your school or company
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What do you want to use the files for?
+    validations:
+      required: true
+  - type: checkboxes
+    id: files
+    attributes:
+      label: Which files do you need?
+      options:
+        - label: Report, calculations and process documents
+        - label: Layout (GDSII and L-Edit)
+        - label: MATLAB simulation
+        - label: Python scripts and figures
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I will not share or publish the files without permission.
+          required: true
