@@ -21,9 +21,11 @@ The papers, the design handbook and the lecture notes are not in this repository
 | E20 | *PolyMUMPs FAQ*, version 2.0, MEMSCAP, 2004 | Release, gold in HF, stacked layers |
 | E21 | L. L. Chu, L. Que, A. D. Oliver, and Y. B. Gianchandani, "Lifetime studies of electrothermal bent-beam actuators in single-crystal silicon and polysilicon," *J. Microelectromech. Syst.*, vol. 15, no. 3, pp. 498–506, 2006 | Life of thermal actuators |
 | E22 | D. M. Tanner *et al.*, "The effect of frequency on the lifetime of a surface micromachined microengine driving a load," in *Proc. IEEE Int. Reliability Physics Symp.*, 1998, pp. 26–35 | Wear model of the hub |
-| E23 | M. S. Baker *et al.*, *Final report: compliant thermo-mechanical MEMS actuators, LDRD #52553*, Sandia National Laboratories, SAND2004-6635, 2004 | Highest temperature for long use |
+| E23 | M. S. Baker *et al.*, *Final report: compliant thermo-mechanical MEMS actuators, LDRD #52553*, Sandia National Laboratories, SAND2004-6635, 2004 | Highest temperature for long use; I-beam cross-section |
 | E24 | W. N. Sharpe, Jr., K. Jackson, G. Coles, and D. A. LaVan, "Young's modulus and fracture strength of three polysilicons," *Mater. Res. Soc. Symp. Proc.*, vol. 657, paper EE5.5, 2000 (abstract) | Strength of the foundry's polysilicon |
 | E25 | D. C. Miller, K. Gall, and C. R. Stoldt, "Galvanic cell formation during MEMS release processes," in *Proc. ASME MEMS*, 2004, pp. 35–44 (abstract) | Gold and polysilicon in HF |
+| E27 | M. S. Rodgers, J. J. Sniegowski, S. L. Miller, C. C. Barron, and P. J. McWhorter, "Advanced micromechanisms in a multi-level polysilicon technology," in *Proc. SPIE*, vol. 3224, 1997, pp. 120–130, doi: 10.1117/12.284507. Page numbers from the [Sandia report SAND97-1842C](https://www.sandia.gov/research/publications/details/advanced-micromechanisms-in-a-multi-level-polysilicon-technology-1997-12-01/) | Springs of two joined films |
+| E28 | A. D. Oliver and D. W. Plummer, "Surface-micromachined mechanisms," in *The MEMS Handbook*, M. Gad-el-Hak, Ed. Boca Raton, FL, USA: CRC Press, 2002, ch. 27 | Springs that relax the film stress |
 
 ## Books and lecture notes
 

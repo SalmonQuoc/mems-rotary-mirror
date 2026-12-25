@@ -41,6 +41,7 @@ PLOTS = [
     ("fig_method_map.py", [FIGURES], None),
     ("fig_rim_layers.py", [FIGURES], None),
     ("fig_two_layer_beam.py", [FIGURES], None),
+    ("fig_tether_push_pull.py", [GDS, FIGURES], None),
     ("fig_motion_explained.py", [MOTION, FIGURES], None),
 ]
 

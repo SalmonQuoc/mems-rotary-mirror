@@ -55,14 +55,24 @@ The full explanation is in [docs/design_choices.pdf](docs/design_choices.pdf) an
 
 - **The stroke is the weakest number.** The model gives 4.4 µm at 3.5 mA, but Comtois and Bright measured 16 µm on an actuator of the same size [1]. The design therefore scales the model by 3.63. This factor is a fit, not an explanation, so the stroke must be measured first.
 - **In the worst case the mirror leans by 1.44°**, if all gaps add up in one direction.
+- **The thin tether of the drive has little margin if the wheel is stuck.** In a 3D model it bends up at 17 to 51 µN, and the drive gives at most 16 µN. A normal step needs about 3 µN.
 - **The teeth are etched through two layers at once.** The design handbook describes this, but the foundry does not guarantee it.
 - **Not calculated:** sticking after the release, and the reflectivity and flatness of the mirror. The light beam and the bright mirror in the pictures are only illustration.
 
-## Idea for the next version
+## Ideas for the next version
 
-Longer devices need longer beams, and a long thin film can bend up when it is released. The idea is to build a long beam from two overlapping films and to join them with many small locks. In the model, a beam of 400 µm that is fixed at both ends then carries 47 MPa of film stress instead of 11.5 MPa. One lock in the middle is not enough. Details are in section B34 of [docs/design_choices.pdf](docs/design_choices.pdf). The layout in this repository does not use it.
+**1. Long beams that stay straight.** Longer devices need longer beams. After the release, a long thin film can bend up, because it is under compressive stress. A beam of one film with two fixed ends can be about 300 µm long (film stress 20 MPa, 3D model). Two changes make it longer:
 
-<p align="center"><img src="figures/two_layer_beam.png" width="760" alt="Side view and top view of a beam of two films with locks, and the stress at which it buckles"></p>
+- **One flexible end:** one end hangs on a thin cross-beam and can move, so the stress relaxes. The limit rises to 990 µm.
+- **Two films and one long lock:** a second film above the first one is joined to it along the whole length, so both work as one I-beam. With both changes the limit is 1770 µm.
+
+Sandia National Laboratories built springs of two joined films in 1997. They were about 20 times stiffer against bending up and no longer stuck to the chip (source E27 in [docs/references.md](docs/references.md)).
+
+<p align="center"><img src="figures/two_layer_beam.png" width="720" alt="Separate locks and one long lock, the refined beam from above and in section, and the longest beam for seven designs"></p>
+
+**2. A drive that pulls.** On the way forward, the drive pushes the wheel through a long thin tether. A thin beam buckles when it is pushed, but not when it is pulled. The way back already pulls, so the next version should use this order for the main turn ([figure](figures/tether_push_pull.png)). This needs no change of the layout.
+
+Both are calculations and have not been tested on a chip. Details are in sections B34 and B35 of [docs/design_choices.pdf](docs/design_choices.pdf).
 
 ## Folders
 
@@ -73,7 +83,7 @@ Longer devices need longer beams, and a long thin film can bend up when it is re
 | [`layout/`](layout/) | Layout as GDSII and L-Edit file, with the results of the rule checks |
 | [`matlab/`](matlab/) | Simulation of temperature, bending, motion and angle, with the results |
 | [`scripts/`](scripts/) | Python scripts for the layout, the checks, the 3D model and the figures |
-| [`figures/`](figures/) | 26 figures, drawn from the layout and the calculations |
+| [`figures/`](figures/) | 27 figures, drawn from the layout and the calculations |
 | [`media/`](media/) | Pictures on this page |
 
 ## Rebuild everything
