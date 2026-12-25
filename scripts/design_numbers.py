@@ -151,7 +151,7 @@ if __name__ == '__main__':
     kt = lambda l: 12 * E_LEC * It / (l * 1e-6) ** 3
     fp, fd = kt(L_TP) * STROKE, kt(L_TD) * 8  # uN, bending each tether sideways
     print(
-        f'  tethers: pusher tether costs the drive {fp:.1f} uN of {N_DRIVE*1.6:.0f}; drive tether costs the pusher {fd:.1f} uN of {N_PUSH*1.6:.1f}; drive tether buckles at {math.pi**2*E_LEC*It/(L_TD*1e-6)**2*1e6:.0f} uN'
+        f'  tethers: pusher tether costs the drive {fp:.1f} uN of {N_DRIVE*1.6:.0f}; drive tether costs the pusher {fd:.1f} uN of {N_PUSH*1.6:.1f}; drive tether buckles sideways at {math.pi**2*E_LEC*It/(L_TD*1e-6)**2*1e6:.0f} uN'
     )
     free = (N_DRIVE * 1.6 - fp) * (1 - mu * r_h / R) - mu * m * 9.81 * 1e6
     print(

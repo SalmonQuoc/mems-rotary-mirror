@@ -58,6 +58,12 @@ The full explanation is in [docs/design_choices.pdf](docs/design_choices.pdf) an
 - **The teeth are etched through two layers at once.** The design handbook describes this, but the foundry does not guarantee it.
 - **Not calculated:** sticking after the release, and the reflectivity and flatness of the mirror. The light beam and the bright mirror in the pictures are only illustration.
 
+## Idea for the next version
+
+Longer devices need longer beams, and a long thin film can bend up when it is released. The idea is to build a long beam from two overlapping films and to join them with many small locks. In the model, a beam of 400 µm that is fixed at both ends then carries 47 MPa of film stress instead of 11.5 MPa. One lock in the middle is not enough. Details are in section B34 of [docs/design_choices.pdf](docs/design_choices.pdf). The layout in this repository does not use it.
+
+<p align="center"><img src="figures/two_layer_beam.png" width="760" alt="Side view and top view of a beam of two films with locks, and the stress at which it buckles"></p>
+
 ## Folders
 
 | Path | Content |
@@ -67,7 +73,7 @@ The full explanation is in [docs/design_choices.pdf](docs/design_choices.pdf) an
 | [`layout/`](layout/) | Layout as GDSII and L-Edit file, with the results of the rule checks |
 | [`matlab/`](matlab/) | Simulation of temperature, bending, motion and angle, with the results |
 | [`scripts/`](scripts/) | Python scripts for the layout, the checks, the 3D model and the figures |
-| [`figures/`](figures/) | 25 figures, drawn from the layout and the calculations |
+| [`figures/`](figures/) | 26 figures, drawn from the layout and the calculations |
 | [`media/`](media/) | Pictures on this page |
 
 ## Rebuild everything

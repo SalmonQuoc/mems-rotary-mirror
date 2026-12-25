@@ -95,7 +95,15 @@ Fp = 12 * E * J * 8 * um / (250 * um) ** 3
 show('C7', 'force to bend the pusher tether', 'uN', 3.16, Ft / um, '12 E J d/L^3')
 show('C7', 'force to bend the drive tether', 'uN', 2.2, Fp / um, '12 E J d/L^3')
 show(
-    'C7', 'buckling load of the drive tether', 'uN', 58, pi**2 * E * J / (250 * um) ** 2 / um, 'pi^2 E J/L^2'
+    'C7', 'buckling load of the drive tether, sideways', 'uN', 58, pi**2 * E * J / (250 * um) ** 2 / um, 'pi^2 E J/L^2'
+)
+show(
+    'C7',
+    'buckling load of the drive tether, up',
+    'uN',
+    36.8,
+    pi**2 * E * 2.5 * um * (2 * um) ** 3 / 12 / (250 * um) ** 2 / um,
+    'pi^2 E w h^3/(12 L^2)',
 )
 m = 2300 * 2 * um * (pi * R**2 + 120 * 220 * um**2)
 W = m * 9.81

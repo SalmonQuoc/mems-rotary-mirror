@@ -40,6 +40,7 @@ PLOTS = [
     ("fig_timing.py", [FIGURES], None),
     ("fig_method_map.py", [FIGURES], None),
     ("fig_rim_layers.py", [FIGURES], None),
+    ("fig_two_layer_beam.py", [FIGURES], None),
     ("fig_motion_explained.py", [MOTION, FIGURES], None),
 ]
 
